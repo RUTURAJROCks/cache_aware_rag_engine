@@ -6,7 +6,7 @@ This repository compiles and expands upon the from-scratch algorithms in **Phase
 
 ---
 
-## 🚀 Key Features
+## Key Features
 
 *   **Recursive Splitting Chunker** (*Phase 19, Lesson 64*): Recursively splits documents by structural markers (`\n\n`, `\n`, sentence bounds) to keep text blocks intact under a target token size.
 *   **Hybrid BM25 + Dense Retrieval** (*Phase 19, Lesson 65*): Performs parallel keyword searching (BM25) and semantic vector searching (using a **ChromaDB** collection with HNSW Cosine indexing).
@@ -22,7 +22,7 @@ This repository compiles and expands upon the from-scratch algorithms in **Phase
 
 ---
 
-## 🛠️ Architecture Flow
+## Architecture Flow
 
 ```
 [ User Query ] ──► [ Prompt Injection Guardrail ]
@@ -51,7 +51,7 @@ This repository compiles and expands upon the from-scratch algorithms in **Phase
 
 ---
 
-## 🔧 Installation & Setup
+## Installation & Setup
 
 1.  **Clone the repository** (or navigate to the workspace directory).
 2.  **Activate virtual environment** and install dependencies:
@@ -79,7 +79,7 @@ This repository compiles and expands upon the from-scratch algorithms in **Phase
 
 ---
 
-## 📁 Code Structure
+## Code Structure
 
 *   [`chunker.py`](chunker.py) — Recursive split document parser.
 *   [`index.py`](index.py) — Lexical search, ChromaDB vector store collection, and RRF fusion.
