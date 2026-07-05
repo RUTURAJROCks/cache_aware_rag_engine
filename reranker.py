@@ -7,8 +7,8 @@ import sys
 import torch
 import torch.nn as nn
 from typing import List, Tuple
-from .chunker import Chunk
-from .index import tokenize, stable_hash
+from chunker import Chunk
+from index import tokenize, stable_hash
 
 VOCAB_SIZE = 8192
 PAD_ID = 0

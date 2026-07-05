@@ -11,11 +11,11 @@ from dotenv import load_dotenv
 from typing import List, Dict, Tuple, Set, Any, Optional
 from dataclasses import dataclass, field
 
-from .chunker import Chunker, Chunk
-from .index import HybridIndex, mock_embed, tokenize
-from .rewriter import Rewriter
-from .reranker import CrossEncoder, rerank, TRAIN_TRIPLES
-from .safety import PromptInjectionDetector, OutputComplianceChecker
+from chunker import Chunker, Chunk
+from index import HybridIndex, mock_embed, tokenize
+from rewriter import Rewriter
+from reranker import CrossEncoder, rerank, TRAIN_TRIPLES
+from safety import PromptInjectionDetector, OutputComplianceChecker
 
 load_dotenv()
 
@@ -54,7 +54,7 @@ class RAGPipeline:
 
     def _init_reranker(self) -> List[float]:
         """Trains the PyTorch CrossEncoder on hard negative triplets from Lesson 66."""
-        from .reranker import train_reranker
+        from reranker import train_reranker
         return train_reranker(self.reranker, TRAIN_TRIPLES, epochs=40)
 
     def ingest_document(self, doc_id: str, text: str, allowed_roles: List[str] = None) -> int:
@@ -106,7 +106,7 @@ class RAGPipeline:
             )
         elif len(subqueries) > 1:
             # Multi-query/decompose merging rankings via Reciprocal Rank Fusion (RRF)
-            from .index import rrf
+            from index import rrf
             rankings = []
             for sq in subqueries:
                 hits = self.index.bm25.search(sq, k_each, set(user_roles))

@@ -12,7 +12,7 @@ from dotenv import load_dotenv
 from collections import Counter, defaultdict
 from dataclasses import dataclass, field
 from typing import List, Tuple, Dict, Set, Any
-from .chunker import Chunk
+from chunker import Chunk
 
 load_dotenv()
 

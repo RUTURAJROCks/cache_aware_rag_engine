@@ -8,7 +8,7 @@ from fastapi import FastAPI, HTTPException, Header, Depends
 from pydantic import BaseModel, Field
 import uuid
 
-from .pipeline import RAGPipeline, RAGResult
+from pipeline import RAGPipeline, RAGResult
 
 app = FastAPI(
     title="Production-Grade Cache-Aware RAG Engine",

@@ -5,7 +5,7 @@ Adapted from Phase 19, Lesson 67 (Query Rewriting: HyDE, Multi-Query, and Decomp
 
 import re
 from typing import List
-from .index import tokenize
+from index import tokenize
 
 # Pre-defined HyDE responses for demo queries (as in Lesson 69)
 # Helps the system remain deterministic and offline-capable, while offering realistic RAG outputs
