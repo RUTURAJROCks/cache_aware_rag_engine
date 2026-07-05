@@ -1,0 +1,16 @@
+# Render Blueprint — Infrastructure-as-Code for Cache-Aware RAG Engine
+# https://render.com/docs/blueprint-spec
+
+services:
+  - type: web
+    name: cache-aware-rag-api
+    runtime: python
+    region: oregon
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false  # Configure manually in the Render dashboard
+      - key: PYTHON_VERSION
+        value: 3.12.6
