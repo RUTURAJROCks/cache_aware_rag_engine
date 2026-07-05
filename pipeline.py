@@ -7,6 +7,7 @@ import time
 import os
 import re
 import google.generativeai as genai
+from dotenv import load_dotenv
 from typing import List, Dict, Tuple, Set, Any, Optional
 from dataclasses import dataclass, field
 
@@ -15,6 +16,8 @@ from .index import HybridIndex, mock_embed, tokenize
 from .rewriter import Rewriter
 from .reranker import CrossEncoder, rerank, TRAIN_TRIPLES
 from .safety import PromptInjectionDetector, OutputComplianceChecker
+
+load_dotenv()
 
 API_KEY = os.getenv("GEMINI_API_KEY")
 if API_KEY:

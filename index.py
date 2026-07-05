@@ -8,10 +8,13 @@ import os
 import re
 import chromadb
 import google.generativeai as genai
+from dotenv import load_dotenv
 from collections import Counter, defaultdict
 from dataclasses import dataclass, field
 from typing import List, Tuple, Dict, Set, Any
 from .chunker import Chunk
+
+load_dotenv()
 
 API_KEY = os.getenv("GEMINI_API_KEY")
 if API_KEY:

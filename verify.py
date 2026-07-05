@@ -4,7 +4,10 @@ Imports RAGPipeline, indexes default documents, runs queries, and asserts correc
 """
 
 import sys
+from dotenv import load_dotenv
 from .pipeline import RAGPipeline, BLOCKED_TEXT
+
+load_dotenv()
 
 def test_pipeline():
     print("=== Initializing RAG Pipeline ===")
